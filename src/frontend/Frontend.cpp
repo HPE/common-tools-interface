@@ -274,7 +274,7 @@ Frontend::findLibexecDir(void)
         // It just finds the lib location and assumes that lib and libexec are parallel.
         auto libDir = cti_findLibDir();
         auto libLoc = libDir.rfind("/lib");
-        if (libLoc != std::string::npos && (libLoc + 4 == libDir.size() || libDir[4] == '/')) {
+        if (libLoc != std::string::npos && (libLoc + 4 == libDir.size() || libDir[libLoc+4] == '/')) {
             libDir.replace(libLoc, 4, "/libexec");
             return libDir;
         } else {
